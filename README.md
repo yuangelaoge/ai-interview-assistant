@@ -1,94 +1,135 @@
-# AI 面试助手
+<div align="center">
 
-一个 Windows 桌面悬浮窗 MVP，基于 Electron + React 构建，用于实时辅助技术面试回答。
+<h1>AI Interview Assistant · AI 面试助手</h1>
 
-应用会采集麦克风声音，转写面试官问题。用户手动点击两次停止：第一次生成 2-4 句极速快答，第二次把完整问题交给深答模型，并在界面中流式输出更完整的回答。
+<p>
+  <strong>Windows 桌面置顶悬浮窗 · 实时语音转写与双模型两段式技术面试辅助工具</strong>
+</p>
 
-## 功能特性
+<p>
+  <img src="https://img.shields.io/badge/Platform-Windows-0078D6?style=flat-square&logo=windows&logoColor=white" alt="Windows" />
+  <img src="https://img.shields.io/badge/Electron-39-47848F?style=flat-square&logo=electron&logoColor=white" alt="Electron" />
+  <img src="https://img.shields.io/badge/React-TypeScript-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React" />
+  <img src="https://img.shields.io/badge/Vite-7-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite" />
+  <img src="https://img.shields.io/badge/LLM-OpenAI%20Compatible-10A37F?style=flat-square&logo=openai&logoColor=white" alt="OpenAI Compatible" />
+</p>
 
-- Windows 桌面悬浮窗，支持置顶显示。
-- 只采集麦克风环境音，MVP 暂不采集系统音频。
-- 手动两段式收题：
-  - 第一次停止：把当前问题片段发给快答小模型。
-  - 第二次停止：把完整问题发给深答大模型。
-- 快答支持两种模式：
-  - 零上下文模式：不读取资料，只根据当前问题生成稳妥短答。
-  - 上下文模式：读取单个 `.md` 或 `.txt` 文件，最多约 10k 字符。
-- 深答支持两种模式：
-  - 长上下文模式：读取单个 `.md` 或 `.txt` 文件，最多约 256k 字符。
-  - 代码仓库模式：只读扫描代码仓库，读取相关文件片段后生成回答。
-- 快答模型、深答模型、语音识别 API 三套配置互相独立。
-- 模型接口默认按 OpenAI 兼容协议设计。
-- 支持火山引擎 LAS ASR 和实验性的火山流式 ASR。
-- 深答支持流式输出，生成过程中会持续追加到界面。
+<p>
+  <a href="#-工作流与核心理念">工作流</a> •
+  <a href="#-功能特性">功能特性</a> •
+  <a href="#-快速开始">快速开始</a> •
+  <a href="#-配置与环境变量">配置指南</a> •
+  <a href="#-安全与边界">安全与边界</a>
+</p>
 
-## 技术栈
+</div>
 
-- Electron
-- React
-- TypeScript
-- Vite
-- OpenAI 兼容 SDK
-- Volcengine ASR
+---
 
-## 快速开始
+## ⚡ 工作流与核心理念
+
+技术面试中最大的痛点在于：**等大模型把整篇长答案吐完，现场冷场已经太久了**。  
+本项目采用 **「手动两段式收题 + 快慢双模型协同」** 设计，兼顾「秒级破冰」与「深度展开」：
+
+```mermaid
+flowchart LR
+    A["🎙️ 麦克风实时采集"] --> B["🗣️ 语音转写 ASR<br/>OpenAI Whisper / 火山引擎"]
+    B --> C{"第 1 次点击停止"}
+    C --> D["⚡ 快答小模型<br/>2~4 句极速破冰短答"]
+    B --> E{"第 2 次点击停止"}
+    E --> F["📚 上下文 / 只读代码仓库扫描"]
+    F --> G["🧠 深答大模型<br/>流式输出结构化完整回答"]
+```
+
+---
+
+## ✨ 功能特性
+
+| 维度 | 核心能力 |
+| :--- | :--- |
+| **🪟 置顶悬浮窗** | 基于 Electron + React 构建的轻量 Windows 桌面悬浮窗，支持窗口置顶显示，不打断面试主界面。 |
+| **🎯 两段式收题** | 第 1 次停止立即触发快答小模型给出 2–4 句稳妥要点；第 2 次停止将完整问题交给深答大模型流式补全。 |
+| **⚡ 双模式快答** | **零上下文模式**（直接生成稳妥短答） / **轻量上下文模式**（读取单个 `.md` 或 `.txt`，上限约 10k 字符，适合放简历与 JD）。 |
+| **🧠 双模式深答** | **长上下文模式**（读取单个 `.md` / `.txt`，上限约 256k 字符，适合项目架构与难点复盘） / **只读代码仓库模式**（扫描目录树、检索相关源码片段后回答，不执行命令、不修改文件）。 |
+| **🔌 三路独立配置** | 快答模型、深答模型、语音识别（ASR）三套接口与密钥完全解耦，模型默认遵循 OpenAI 兼容协议，ASR 支持 OpenAI 兼容接口及火山引擎 LAS / 实验性流式 ASR。 |
+| **🌊 流式实时呈现** | 深答阶段支持 Token 级流式追加渲染，降低等待焦虑。 |
+
+---
+
+## 🛠️ 技术栈
+
+- **桌面端与前端**：Electron 39 · React · TypeScript 5.9 · Vite 7 · Lucide Icons
+- **模型与通信**：OpenAI Compatible SDK (`openai`) · WebSocket (`ws`) · Volcengine ASR · Zod 4
+- **质量保障**：Vitest · Testing Library · Electron Builder (`nsis`)
+
+---
+
+## 🚀 快速开始
+
+### 环境要求
+
+- Windows 10 / 11
+- Node.js `>= 20` 与 npm
+
+### 安装与运行
 
 ```bash
+# 1. 克隆仓库并安装依赖
+git clone https://github.com/yuangelaoge/ai-interview-assistant.git
+cd ai-interview-assistant
 npm install
+
+# 2. （可选）复制环境变量模板并填写密钥
+cp .env.example .env
+
+# 3. 启动开发环境
 npm run dev
 ```
 
-## 常用命令
+### 常用开发与打包命令
 
-```bash
-npm run typecheck
-npm test
-npm run build
-npm run package
-```
+| 命令 | 说明 |
+| :--- | :--- |
+| `npm run dev` | 启动 Vite 渲染进程与 Electron 主进程开发模式 |
+| `npm run typecheck` | 执行主进程与渲染进程双端 TypeScript 类型检查 |
+| `npm test` | 运行 Vitest 自动化测试套件 |
+| `npm run build` | 编译 Electron 主进程与前端静态产物 |
+| `npm run package` | 使用 `electron-builder` 打包本地 Windows 应用目录（输出至 `release/`） |
 
-说明：
+---
 
-- `npm run dev` 启动开发环境。
-- `npm run build` 构建 Electron 主进程和渲染进程。
-- `npm run package` 使用 electron-builder 生成本地 Windows 应用目录。
+## ⚙️ 配置与环境变量
 
-## 配置方式
+你可以在应用右上角的 **设置面板** 中可视化填写所有 API，配置仅保存在本机 Electron 用户数据目录，不会写入仓库源码。
 
-应用右上角设置面板可以配置所有 API。配置会保存到 Electron 的本机用户数据目录，不会写入仓库源码。
+> [!TIP]
+> 配置生效优先级：**本机设置面板配置 > `.env` 环境变量 > 默认空配置**。`.env` 已被 `.gitignore` 忽略。
 
-也可以通过环境变量配置。优先级是：本机设置面板配置 > 环境变量 > 默认空配置。
+<details>
+<summary><strong>点击展开完整环境变量清单（.env）</strong></summary>
 
-建议复制 `.env.example` 为 `.env` 后再填写真实密钥。`.env` 已被 `.gitignore` 忽略。
-
-## 环境变量
-
-### 快答小模型
-
+#### 快答小模型（Fast Model）
 ```bash
 AI_INTERVIEW_FAST_MODEL_BASE_URL=https://api.deepseek.com
 AI_INTERVIEW_FAST_MODEL_API_KEY=
 AI_INTERVIEW_FAST_MODEL_NAME=deepseek-v4-flash
 ```
 
-### 深答大模型
-
+#### 深答大模型（Deep Model）
 ```bash
 AI_INTERVIEW_DEEP_MODEL_BASE_URL=https://api.openai.com/v1
 AI_INTERVIEW_DEEP_MODEL_API_KEY=
 AI_INTERVIEW_DEEP_MODEL_NAME=gpt-4.1
 ```
 
-### OpenAI 兼容语音识别
-
+#### OpenAI 兼容语音识别（ASR）
 ```bash
 AI_INTERVIEW_ASR_OPENAI_BASE_URL=https://api.openai.com/v1
 AI_INTERVIEW_ASR_OPENAI_API_KEY=
 AI_INTERVIEW_ASR_OPENAI_MODEL=whisper-1
 ```
 
-### 火山引擎 LAS ASR
-
+#### 火山引擎 LAS ASR
 ```bash
 AI_INTERVIEW_VOLCENGINE_LAS_ENDPOINT=https://operator.las.cn-beijing.volces.com/api/v1
 AI_INTERVIEW_VOLCENGINE_LAS_API_KEY=
@@ -98,8 +139,7 @@ AI_INTERVIEW_VOLCENGINE_LAS_RESOURCE_ID=las_asr
 AI_INTERVIEW_VOLCENGINE_LAS_MODEL_NAME=bigmodel
 ```
 
-### 火山引擎流式 ASR
-
+#### 火山引擎流式 ASR（实验性）
 ```bash
 AI_INTERVIEW_VOLCENGINE_SAUC_ENDPOINT=wss://openspeech.bytedance.com/api/v3/sauc/bigmodel_async
 AI_INTERVIEW_VOLCENGINE_SAUC_API_KEY=
@@ -109,61 +149,31 @@ AI_INTERVIEW_VOLCENGINE_SAUC_RESOURCE_ID=volc.seedasr.sauc.duration
 AI_INTERVIEW_VOLCENGINE_SAUC_MODEL_NAME=bigmodel
 ```
 
-## 上下文文件
+</details>
 
-上下文模式只支持单个 `.md` 或 `.txt` 文件。
+### 上下文文件设计建议
 
-这样做是为了：
+上下文模式刻意限定为 **单个 `.md` 或 `.txt` 文件**，以防止误把整目录私密文件发往第三方模型，同时让延迟更可控：
+- **快答上下文（≤ 10k 字符）**：个人简历、岗位 JD、核心项目 30 秒简介、高频八股速查。
+- **深答上下文（≤ 256k 字符）**：系统架构设计、关键技术选型对比、线上故障与性能调优复盘。
 
-- 减少读取和发送给模型的无关内容。
-- 避免误把整个目录、私密文件或大体积文件发送给 AI 服务商。
-- 让快答和深答的延迟更可控。
+---
 
-推荐内容：
+## 🔒 安全与边界
 
-- 快答上下文：简历、岗位 JD、项目简介、常见问答。
-- 深答上下文：项目架构、技术选型、核心模块说明、难点复盘。
+### 密钥安全检查
 
-## 代码仓库模式
-
-深答的代码仓库模式会只读扫描本地仓库：
-
-- 读取文件树。
-- 搜索相关文件。
-- 读取相关代码片段。
-- 调用深答模型生成结构化回答。
-
-当前 Agent 不会执行命令、不会修改文件、不会运行测试。
-
-## 安全说明
-
-开源前请确认不要提交真实密钥。
-
-本仓库已经做了这些处理：
-
-- 默认配置里的所有 `apiKey` / `accessKey` 都是空字符串。
-- `.env`、`.env.*`、`dist/`、`release/`、`node_modules/`、日志和本地配置文件都已加入 `.gitignore`。
-- `.env.example` 只保留空模板。
-- API 密钥可以通过本机设置面板或环境变量提供。
-
-发布前建议再执行：
+- 仓库默认配置中的所有 `apiKey` / `accessKey` 均为空字符串；`.env*`、`dist/`、`release/` 与本地配置均已加入 `.gitignore`。
+- 二次开发或提交代码前，建议运行以下扫描确认无真实密钥泄漏：
 
 ```bash
-rg -n --hidden --glob '!node_modules/**' --glob '!dist/**' --glob '!release/**' "sk-|apiKey|accessKey|Bearer|token|secret|password|X-Api-Key" .
+rg -n --hidden --glob '!node_modules/**' --glob '!dist/**' --glob '!release/**' \
+  "sk-|apiKey|accessKey|Bearer|token|secret|password|X-Api-Key" .
 ```
 
-命中字段名是正常的；如果出现真实密钥，请先删除并轮换密钥。
+### 当前 MVP 边界
 
-## MVP 边界
-
-- 暂不采集系统音频。
-- 暂不做账号体系。
-- 暂不做云端同步。
-- 暂不做向量库。
-- ASR 效果依赖麦克风输入质量和服务商能力。
-- 火山流式 ASR 仍属于实验接入，实际可用性取决于账号开通的资源和密钥类型。
-
-## 许可证
-
-请根据你的开源计划补充 License 文件，例如 MIT、Apache-2.0 或其他协议。
-
+- 仅采集麦克风环境音，暂不采集系统回环音频（Loopback）。
+- 纯本地运行，无账号体系、无云端同步、无内置向量数据库。
+- 识别准确度取决于麦克风收音质量与所选 ASR 服务商能力；火山流式 ASR 为实验性接入。
+- 代码仓库模式严格只读（仅列目录、搜索与读片段，不执行任何命令或测试）。
