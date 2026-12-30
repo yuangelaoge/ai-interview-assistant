@@ -1,5 +1,9 @@
 <div align="center">
 
+<p>
+  <img src="docs/logo.png" width="128" height="128" alt="AI 面试助手 Logo" />
+</p>
+
 <h1>AI Interview Assistant · AI 面试助手</h1>
 
 <p>
