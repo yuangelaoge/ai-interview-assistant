@@ -1,0 +1,31 @@
+name: macOS Native Build
+
+on:
+  push:
+    branches: [ main, "feat/**" ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-macos:
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Inspect Swift toolchain
+        run: |
+          sw_vers
+          swift --version
+          xcrun --show-sdk-version
+
+      - name: Build InterviewCopilot.app
+        run: |
+          chmod +x ./build.sh
+          ./build.sh
+
+      - name: Verify bundle signature & executable
+        run: |
+          test -x ./build/InterviewCopilot.app/Contents/MacOS/InterviewCopilot
+          codesign --verify --deep --strict ./build/InterviewCopilot.app
+          du -sh ./build/InterviewCopilot.app

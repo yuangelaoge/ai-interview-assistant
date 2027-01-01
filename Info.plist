@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>zh_CN</string>
+    <key>CFBundleDisplayName</key>
+    <string>AI 面试助手</string>
+    <key>CFBundleExecutable</key>
+    <string>InterviewCopilot</string>
+    <key>CFBundleIdentifier</key>
+    <string>cn.yuangelaoge.interview-copilot</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>AI 面试助手</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>2.0.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>14.2</string>
+    <key>LSUIElement</key>
+    <true/>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>AI 面试助手需要使用麦克风采集你的回答语音，用于双轨分离与多轮追问上下文记录。</string>
+    <key>NSAudioCaptureUsageDescription</key>
+    <string>AI 面试助手需要采集系统音频以实时转写会议软件中的面试官提问（仅音频，不录屏）。</string>
+    <key>NSSpeechRecognitionUsageDescription</key>
+    <string>AI 面试助手可使用 Apple 端侧语音识别为您提供免费、低延迟的本地实时字幕。</string>
+</dict>
+</plist>
