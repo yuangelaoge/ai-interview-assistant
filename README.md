@@ -7,13 +7,17 @@
 <h1>AI Interview Assistant · macOS 原生实时面试助手</h1>
 
 <p>
-  <strong>基于 Swift + SwiftUI + AppKit 开发的轻量 macOS 桌面置顶工具，支持系统内录与麦克风双轨分离、长连接实时语音转写、防共享隐藏与快慢双模型流式回答。</strong>
+  <strong>简体中文</strong> &nbsp;|&nbsp; <a href="README_EN.md">English</a>
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/Platform-macOS%2014.2%2B%20(Apple%20Silicon)-000000?style=for-the-badge&logo=apple&logoColor=white" alt="macOS 14.2+" />
+  <strong>轻量 macOS 原生置顶工具 · 双轨系统内录 · 长连接流式转写 · 防共享隐藏 · 快慢双模型流式回答</strong>
+</p>
+
+<p>
+  <a href="https://github.com/yuangelaoge/ai-interview-assistant/releases/latest"><img src="https://img.shields.io/badge/Release-v2.0.0%20DMG-10B981?style=for-the-badge&logo=github" alt="Latest Release" /></a>
+  <img src="https://img.shields.io/badge/Platform-macOS%2014.2%2B%20(arm64)-000000?style=for-the-badge&logo=apple&logoColor=white" alt="macOS 14.2+" />
   <img src="https://img.shields.io/badge/Swift-SwiftUI%20%2B%20AppKit-F05138?style=for-the-badge&logo=swift&logoColor=white" alt="Swift" />
-  <img src="https://img.shields.io/badge/Bundle-%3C4%20MB-10B981?style=for-the-badge" alt="Bundle Size" />
   <img src="https://img.shields.io/badge/License-MIT-3B82F6?style=for-the-badge" alt="MIT License" />
 </p>
 
@@ -33,16 +37,16 @@
 
 ## ✨ 核心功能
 
-- **原生轻量悬浮窗**：纯 Swift + SwiftUI + AppKit 实现，无第三方框架依赖，打包体积不到 4 MB，常驻内存约 70 MB。默认吸附在屏幕顶部摄像头下方，点击与滚动不抢占会议软件或编辑器焦点，支持跨全屏桌面显示。
-- **防录屏与隐身控制**：内置 `NSWindow.sharingType = .none` 开关，屏幕共享时悬浮窗不可见；支持透明度调节（55%–100%）、鼠标穿透以及一键隐藏/呼出（`⌥⇧H`）。
-- **紧凑模式与工作台切换**：实战时可收起为顶部窄条提词窗口；备战或复盘时可展开为左右分栏工作台，查看完整对话记录并导出 Markdown 复盘笔记。
-- **免虚拟声卡双轨收音**：使用 macOS 14.2+ 原生 **CoreAudio Process Tap** 直接采集系统音频（面试官声音），配合 `AVAudioEngine` 独立采集麦克风（本人回答），无需安装 BlackHole，也不申请录屏权限，从声道层面自动区分说话人。
-- **长连接实时流式转写**：单会话常驻 WebSocket 连续推流（每 100ms 发送 PCM 帧），边听边出字并在停顿处修正整句；内置 Apple 本地端侧引擎，不填 API Key 也能直接试用。
-- **快慢双层并行流式回答**：
-  - **快答提示**：流式输出 1 句核心结论 + 3 条关键词要点，方便扫一眼直接开口，避免冷场。
-  - **深度展开**：与快答并行启动，结合多轮对话记忆、PDF/Markdown 简历资料及本地代码仓库全文检索，流式输出完整 Markdown、代码块（支持一键复制）与追问预判。
-- **一键截屏识题**：按 `⌥⇧S` 框选屏幕上的算法题、报错信息或架构图，直接交给视觉模型输出思路、复杂度分析与核心代码。
-- **零配置本地演示**：顶栏自带「演示」按钮，未配置任何模型 Key 时也可直接预览双轨字幕、提词卡片与代码检索效果。
+| 模块 | 说明 |
+| :--- | :--- |
+| **🪟 原生轻量悬浮窗** | 纯 Swift 实现，打包仅约 2.3 MB（`.dmg`）；默认吸附于摄像头正下方，无焦点点击，支持跨全屏桌面显示。 |
+| **🛡️ 防共享与隐身** | 支持 `sharingType = .none` 防录屏/屏幕共享隐藏、55%–100% 透明度调节、鼠标穿透与老板键（`⌥⇧H`）。 |
+| **🎛️ 双形态界面** | 一键在「顶部紧凑提词条」与「左右分栏工作台」之间切换，面试后可导出 Markdown 复盘笔记。 |
+| **🎧 免驱双轨收音** | 基于 CoreAudio Process Tap 直采系统音频（面试官）+ `AVAudioEngine` 独立采麦克风（本人），无需 BlackHole。 |
+| **🌊 长连接流式转写** | 单会话常驻 WebSocket 100ms 持续推流，实时出字并在停顿处修正整句；内置 Apple 端侧引擎免费可用。 |
+| **⚡ 快慢双流式回答** | 快答先出「1 句结论 + 3 条关键词」方便直接开口；深答同步输出 Markdown、可复制代码块与追问预判。 |
+| **🔍 资料与代码检索** | 支持多份 PDF/MD/TXT 简历与文档、多轮对话记忆，以及本地代码仓库全文内容检索。 |
+| **📸 截屏识题 & 演示** | 按 `⌥⇧S` 框选算法题或架构图交给视觉模型解析；顶栏自带「演示」按钮，零配置即可预览完整效果。 |
 
 ---
 
@@ -108,41 +112,37 @@ flowchart LR
 
 ## 🚀 快速开始
 
-### 环境要求
+### 方式一：直接下载安装包（推荐）
 
-- **系统**：macOS 14.2 及以上（Apple Silicon `arm64`）
-- **工具**：Xcode Command Line Tools（终端执行 `xcode-select --install` 即可，无需安装完整 Xcode）
-
-### 编译与运行
+1. 前往 **[GitHub Releases](https://github.com/yuangelaoge/ai-interview-assistant/releases/latest)** 下载 **`InterviewCopilot-v2.0.0-macOS-arm64.dmg`**（适用于 macOS 14.2+ Apple Silicon）。
+2. 打开 `.dmg`，将 **`InterviewCopilot.app`** 拖入 **`Applications`（应用程序）** 文件夹。
+3. 如首次打开被 macOS Gatekeeper 拦截（提示无法验证开发者或已损坏），在终端运行以下命令解除隔离标记即可：
 
 ```bash
-# 1. 克隆仓库
+xattr -cr /Applications/InterviewCopilot.app
+```
+
+### 方式二：从源码编译
+
+需要 macOS 14.2+（Apple Silicon）及 Xcode Command Line Tools（`xcode-select --install`）：
+
+```bash
 git clone https://github.com/yuangelaoge/ai-interview-assistant.git
 cd ai-interview-assistant
 
-# 2. 编译并本地签名生成 .app（约 5–10 秒）
 chmod +x ./build.sh
-./build.sh
+./build.sh              # 编译并签名生成 build/InterviewCopilot.app
+./build.sh --dmg        # 额外打包可分发的 .dmg 镜像
+./build.sh --install    # 编译并安装到 ~/Applications/
 
-# 3. 启动应用（会自动显示在屏幕顶部摄像头下方，并在菜单栏常驻）
 open ./build/InterviewCopilot.app
 ```
 
-其他构建选项：
+### 上手三步
 
-```bash
-./build.sh --dmg       # 打包成可分发的 .dmg 镜像（输出至 build/）
-./build.sh --install   # 编译并安装到 ~/Applications/InterviewCopilot.app
-```
-
-### 上手步骤
-
-1. **先看界面效果**：打开后直接点顶栏的 **「演示」**，无需填写任何 Key 即可看到完整的字幕流、快答卡片和代码高亮效果。
-2. **测试音频权限**：点击 **「开始监听」**，按系统提示允许麦克风、系统音频与语音识别权限，观察顶栏 **系统 / 麦克** 两条电平条是否有波动。
-3. **配置模型与资料**：点右上角设置图标，在「问答与视觉模型」里可直接套用 **DeepSeek / 火山方舟 / 阿里云百炼 / OpenAI / Gemini / Ollama** 预设并测试首字延迟；在「简历与代码库」中导入 PDF 简历和本地项目目录。
-
-> [!TIP]
-> 如果直接下载未公证的 `.app` 安装包且被 macOS Gatekeeper 拦截，在终端执行 `xattr -cr /Applications/InterviewCopilot.app` 后重新打开即可。
+1. **零配置看效果**：打开后直接点顶栏的 **「演示」**，不填任何 Key 即可查看完整字幕流、提词卡片与代码高亮。
+2. **测试双轨音频**：点击 **「开始监听」** 并允许麦克风、系统音频与语音识别权限，确认顶栏 **系统 / 麦克** 双电平条正常跳动。
+3. **接入模型与资料**：打开右上角设置，在「问答与视觉模型」中套用 **DeepSeek / 火山方舟 / 阿里云百炼 / OpenAI / Gemini / Ollama** 预设并测速，在「简历与代码库」中导入 PDF 简历与项目目录。
 
 ---
 
@@ -203,11 +203,11 @@ ai-interview-assistant/
 
 ## 📋 版本说明（v1 → v2）
 
-v2.0 是针对 macOS 平台的完整原生重写。相比早期在 Windows 上用 Electron + React 做的 v1 原型，主要解决了以下几类问题：
+v2.0 是针对 macOS 平台的原生重写。相比早期在 Windows 上用 Electron + React 做的 v1 原型，主要改进如下：
 
 | 项目 | v1（早期 Windows Electron 版） | v2（当前 macOS 原生版） |
 | :--- | :--- | :--- |
-| **运行体积与内存** | Electron + Chromium，安装包约 250 MB，常驻 300 MB+ | 纯 Swift 原生应用，安装包 **<4 MB**，常驻约 70 MB |
+| **运行体积与内存** | Electron + Chromium，安装包约 250 MB，常驻 300 MB+ | 纯 Swift 原生应用，`.dmg` 约 **2.3 MB**，常驻约 70 MB |
 | **收音方式** | 仅采麦克风，戴耳机听不到面试官声音 | 系统内录 + 麦克风双轨分离，免装虚拟声卡 |
 | **语音转写链路** | 每 1 秒硬切 WAV 上传轮询或短连接重连，容易断词 | 单会话常驻 WebSocket 100ms 持续推流，支持端侧离线识别 |
 | **窗口与交互** | 固定大窗口，点击抢焦点，无防共享隐藏 | 双形态自由切换，支持防共享隐身、无焦点点击与透明度调节 |
