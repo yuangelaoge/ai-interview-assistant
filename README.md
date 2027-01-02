@@ -4,14 +4,14 @@
   <img src="docs/logo.png" width="128" height="128" alt="AI Interview Assistant Logo" />
 </p>
 
-<h1>AI Interview Assistant · macOS 原生实时面试助手</h1>
+<h1>AI Interview Assistant · Native macOS Real-Time Interview Tool</h1>
 
 <p>
-  <strong>简体中文</strong> &nbsp;|&nbsp; <a href="README_EN.md">English</a>
+  <strong>English</strong> &nbsp;|&nbsp; <a href="README_ZH.md">简体中文</a>
 </p>
 
 <p>
-  <strong>轻量 macOS 原生置顶工具 · 双轨系统内录 · 长连接流式转写 · 防共享隐藏 · 快慢双模型流式回答</strong>
+  <strong>Lightweight native macOS floating HUD · Dual-track system &amp; mic audio capture · Persistent streaming ASR · Screen-share stealth · Parallel fast &amp; deep streaming answers</strong>
 </p>
 
 <p>
@@ -22,64 +22,64 @@
 </p>
 
 <p>
-  <a href="#-核心功能">核心功能</a> •
-  <a href="#-工作流程">工作流程</a> •
-  <a href="#-语音识别引擎">语音引擎</a> •
-  <a href="#-快速开始">快速开始</a> •
-  <a href="#-全局快捷键">快捷键</a> •
-  <a href="#-目录结构">目录结构</a> •
-  <a href="#-版本说明v1--v2">版本说明</a>
+  <a href="#-core-features">Core Features</a> •
+  <a href="#-workflow">Workflow</a> •
+  <a href="#-streaming-asr-engines">ASR Engines</a> •
+  <a href="#-quick-start">Quick Start</a> •
+  <a href="#-global-shortcuts">Shortcuts</a> •
+  <a href="#-project-structure">Structure</a> •
+  <a href="#-version-notes-v1--v2">v1 → v2</a>
 </p>
 
 </div>
 
 ---
 
-## ✨ 核心功能
+## ✨ Core Features
 
-| 模块 | 说明 |
+| Module | Highlights |
 | :--- | :--- |
-| **🪟 原生轻量悬浮窗** | 纯 Swift 实现，打包仅约 2.3 MB（`.dmg`）；默认吸附于摄像头正下方，无焦点点击，支持跨全屏桌面显示。 |
-| **🛡️ 防共享与隐身** | 支持 `sharingType = .none` 防录屏/屏幕共享隐藏、55%–100% 透明度调节、鼠标穿透与老板键（`⌥⇧H`）。 |
-| **🎛️ 双形态界面** | 一键在「顶部紧凑提词条」与「左右分栏工作台」之间切换，面试后可导出 Markdown 复盘笔记。 |
-| **🎧 免驱双轨收音** | 基于 CoreAudio Process Tap 直采系统音频（面试官）+ `AVAudioEngine` 独立采麦克风（本人），无需 BlackHole。 |
-| **🌊 长连接流式转写** | 单会话常驻 WebSocket 100ms 持续推流，实时出字并在停顿处修正整句；内置 Apple 端侧引擎免费可用。 |
-| **⚡ 快慢双流式回答** | 快答先出「1 句结论 + 3 条关键词」方便直接开口；深答同步输出 Markdown、可复制代码块与追问预判。 |
-| **🔍 资料与代码检索** | 支持多份 PDF/MD/TXT 简历与文档、多轮对话记忆，以及本地代码仓库全文内容检索。 |
-| **📸 截屏识题 & 演示** | 按 `⌥⇧S` 框选算法题或架构图交给视觉模型解析；顶栏自带「演示」按钮，零配置即可预览完整效果。 |
+| **🪟 Native Floating HUD** | Pure Swift + SwiftUI + AppKit (`~2.3 MB` `.dmg`, zero third-party deps). Anchors under the webcam, never steals focus, stays visible across fullscreen spaces. |
+| **🛡️ Stealth & Visibility** | Toggle `sharingType = .none` to stay invisible during screen sharing/recording, adjust opacity (`55%–100%`), enable click-through, or hide instantly (`⌥⇧H`). |
+| **🎛️ Dual Window Modes** | Switch between a compact under-camera teleprompter bar and a split-pane prep/review workspace with one-click Markdown export. |
+| **🎧 Driverless Dual-Track Audio** | Captures system audio (interviewer) via macOS 14.2+ **CoreAudio Process Tap** and mic (candidate) via `AVAudioEngine` — no BlackHole required. |
+| **🌊 Persistent Streaming ASR** | Streams 100ms PCM frames over a single persistent WebSocket for live subtitles and sentence refinement, with free Apple on-device speech built in. |
+| **⚡ Parallel Fast & Deep Answers** | Fast model streams a 1-sentence core takeaway + 3 bullet cues first; deep model streams full Markdown, copyable code blocks, and follow-up prep in parallel. |
+| **🔍 Docs & Codebase Search** | Reads multiple PDF/MD/TXT resumes & notes, tracks multi-turn session memory, and performs read-only full-text search across local repositories. |
+| **📸 Screenshot Solve & Demo** | Press `⌥⇧S` to capture an algorithm problem or architecture diagram for vision models; built-in Demo mode previews the full UI with zero API keys. |
 
 ---
 
-## 🔄 工作流程
+## 🔄 Workflow
 
 ```mermaid
 flowchart LR
-    subgraph Audio["macOS 原生双轨收音"]
-        SYS["🔊 系统内录<br/>CoreAudio Process Tap<br/>（面试官）"]
-        MIC["🎙️ 麦克风<br/>AVAudioEngine<br/>（本人作答）"]
+    subgraph Audio["Native macOS Dual-Track Capture"]
+        SYS["🔊 System Audio<br/>CoreAudio Process Tap<br/>(Interviewer)"]
+        MIC["🎙️ Microphone<br/>AVAudioEngine<br/>(Candidate)"]
     end
 
-    subgraph ASR["实时流式语音转写"]
-        A1["Apple 本地端侧"]
-        A2["火山豆包 SeedASR 2.0"]
-        A3["阿里云百炼 Fun-ASR"]
+    subgraph ASR["Persistent Streaming ASR"]
+        A1["Apple On-Device"]
+        A2["Volcengine SeedASR 2.0"]
+        A3["Aliyun Fun-ASR"]
         A4["OpenAI Realtime"]
     end
 
-    subgraph Context["本地上下文与资料"]
-        MEM["本场多轮对话记录"]
-        DOC["PDF / MD / TXT 简历与文档"]
-        CODE["本地代码库全文检索"]
-        SHOT["屏幕选区截图"]
+    subgraph Context["Local Context & Retrieval"]
+        MEM["Multi-Turn Session Memory"]
+        DOC["PDF / MD / TXT Docs"]
+        CODE["Local Codebase Content Search"]
+        SHOT["Screen Selection Capture"]
     end
 
-    subgraph LLM["并行流式生成"]
-        FAST["⚡ 快答要点<br/>1 句结论 + 3 条关键词"]
-        DEEP["🧠 完整展开<br/>Markdown + 代码 + 追问预判"]
-        VISION["📸 视觉识题<br/>思路 + 复杂度 + 代码"]
+    subgraph LLM["Parallel SSE Streaming"]
+        FAST["⚡ Fast Cues<br/>1 Takeaway + 3 Bullets"]
+        DEEP["🧠 Deep Breakdown<br/>Markdown + Code + Follow-ups"]
+        VISION["📸 Vision Solve<br/>Approach + Complexity + Code"]
     end
 
-    HUD["🪟 置顶悬浮窗<br/>防共享隐藏 · 无焦点交互"]
+    HUD["🪟 Stealth Floating Panel<br/>Invisible to Screen Share · Non-Activating"]
 
     SYS --> ASR
     MIC --> ASR
@@ -97,136 +97,136 @@ flowchart LR
 
 ---
 
-## 🎙️ 语音识别引擎
+## 🎙️ Streaming ASR Engines
 
-项目内置统一的流式转写接口 `StreamingASRSession`，可在「设置 → 流式语音引擎」中按需切换：
+All providers implement the unified `StreamingASRSession` protocol and can be switched in **Settings → Streaming ASR**:
 
-| 引擎 | 传输方式 | 适用场景 | 配置要求 |
+| Engine | Transport | Best For | Credentials |
 | :--- | :--- | :--- | :--- |
-| **Apple 本地端侧（默认）** | 系统 `SFSpeechRecognizer` 实时音频流 | 免费零配置试用、离线练习 | 仅需系统语音识别权限，免 API Key |
-| **火山豆包 SeedASR 2.0** | `SAUC v3` 常驻 WebSocket 双向流式（gzip 二进制帧） | 中文及中英混说技术面试，支持热词与句尾修正 | 火山 `X-Api-Key`（或 `App Key` + `Access Key`） |
-| **阿里云百炼 Fun-ASR** | DashScope 常驻双工 WebSocket（`fun-asr-realtime` / `paraformer-realtime-v2`） | 国内直连稳定、口语标点与顺滑效果较好 | 百炼 `DASHSCOPE_API_KEY` |
-| **OpenAI Realtime** | `wss://api.openai.com/v1/realtime?intent=transcription`（`gpt-4o-transcribe`） | 英文或双语技术面 | OpenAI `API Key` |
+| **Apple On-Device (Default)** | Native `SFSpeechRecognizer` audio buffer stream | Zero-config testing & offline mock interviews | System Speech permission only (no API key) |
+| **Volcengine SeedASR 2.0** | Persistent `SAUC v3` bidirectional WebSocket (gzip binary frames) | Chinese & mixed CN/EN technical interviews with hotwords | `X-Api-Key` (or `App Key` + `Access Key`) |
+| **Aliyun Bailian Fun-ASR** | Persistent DashScope duplex WebSocket (`fun-asr-realtime` / `paraformer-realtime-v2`) | Low-latency Mainland China streaming with auto-punctuation | `DASHSCOPE_API_KEY` |
+| **OpenAI Realtime** | `wss://api.openai.com/v1/realtime?intent=transcription` (`gpt-4o-transcribe`) | English & bilingual technical interviews | OpenAI `API Key` |
 
 ---
 
-## 🚀 快速开始
+## 🚀 Quick Start
 
-### 方式一：直接下载安装包（推荐）
+### Option 1: Download DMG Installer (Recommended)
 
-1. 前往 **[GitHub Releases](https://github.com/yuangelaoge/ai-interview-assistant/releases/latest)** 下载 **`InterviewCopilot-v2.0.0-macOS-arm64.dmg`**（适用于 macOS 14.2+ Apple Silicon）。
-2. 打开 `.dmg`，将 **`InterviewCopilot.app`** 拖入 **`Applications`（应用程序）** 文件夹。
-3. 如首次打开被 macOS Gatekeeper 拦截（提示无法验证开发者或已损坏），在终端运行以下命令解除隔离标记即可：
+1. Download **`InterviewCopilot-v2.0.0-macOS-arm64.dmg`** from **[GitHub Releases](https://github.com/yuangelaoge/ai-interview-assistant/releases/latest)** (macOS 14.2+, Apple Silicon).
+2. Open the `.dmg` and drag **`InterviewCopilot.app`** into **`Applications`**.
+3. If macOS Gatekeeper blocks the unnotarized personal build on first launch, clear the quarantine attribute in Terminal:
 
 ```bash
 xattr -cr /Applications/InterviewCopilot.app
 ```
 
-### 方式二：从源码编译
+### Option 2: Build from Source
 
-需要 macOS 14.2+（Apple Silicon）及 Xcode Command Line Tools（`xcode-select --install`）：
+Requires macOS 14.2+ (Apple Silicon) and Xcode Command Line Tools (`xcode-select --install`):
 
 ```bash
 git clone https://github.com/yuangelaoge/ai-interview-assistant.git
 cd ai-interview-assistant
 
 chmod +x ./build.sh
-./build.sh              # 编译并签名生成 build/InterviewCopilot.app
-./build.sh --dmg        # 额外打包可分发的 .dmg 镜像
-./build.sh --install    # 编译并安装到 ~/Applications/
+./build.sh              # Build and sign build/InterviewCopilot.app
+./build.sh --dmg        # Package distributable .dmg installer
+./build.sh --install    # Build and install to ~/Applications/
 
 open ./build/InterviewCopilot.app
 ```
 
-### 上手三步
+### First-Run Steps
 
-1. **零配置看效果**：打开后直接点顶栏的 **「演示」**，不填任何 Key 即可查看完整字幕流、提词卡片与代码高亮。
-2. **测试双轨音频**：点击 **「开始监听」** 并允许麦克风、系统音频与语音识别权限，确认顶栏 **系统 / 麦克** 双电平条正常跳动。
-3. **接入模型与资料**：打开右上角设置，在「问答与视觉模型」中套用 **DeepSeek / 火山方舟 / 阿里云百炼 / OpenAI / Gemini / Ollama** 预设并测速，在「简历与代码库」中导入 PDF 简历与项目目录。
+1. **Try Zero-Config Demo**: Click **Demo** on the top bar to preview live dual-track subtitles, teleprompter cards, and Markdown code blocks without any API keys.
+2. **Verify Audio Tracks**: Click **Start Listening**, grant Microphone, System Audio, and Speech Recognition permissions, and verify both System and Mic level meters respond.
+3. **Connect Models & Docs**: Open Settings (`⚙️`), apply one-click presets (**DeepSeek / Volcengine Ark / Aliyun Bailian / OpenAI / Gemini / Ollama**), test TTFT latency, and attach your PDF resume and local project folder.
 
 ---
 
-## ⌨️ 全局快捷键
+## ⌨️ Global Shortcuts
 
-使用 Carbon `RegisterEventHotKey` 注册，跨应用生效且不需要开启「辅助功能」权限：
+Registered via Carbon `RegisterEventHotKey` — works globally across apps without requiring macOS Accessibility permissions:
 
-| 快捷键 | 说明 |
+| Shortcut | Action |
 | :--- | :--- |
-| `⌥⇧H` | 隐藏 / 显示悬浮窗（隐藏后也可通过菜单栏图标恢复） |
-| `⌥⇧L` | 开始 / 停止双轨音频监听 |
-| `⌥⇧A` | 立即触发当前问题的快答 + 深度回答 |
-| `⌥⇧S` | 框选截屏并发送给视觉模型解题 |
+| `⌥⇧H` | Hide / show floating HUD (also restorable from menu bar) |
+| `⌥⇧L` | Start / stop dual-track audio listening |
+| `⌥⇧A` | Trigger parallel fast + deep answers for the active question |
+| `⌥⇧S` | Capture screen region and send to vision model |
 
 ---
 
-## 📂 目录结构
+## 📂 Project Structure
 
 ```text
 ai-interview-assistant/
-├── Info.plist                              # 应用配置与音频/语音识别权限说明
-├── build.sh                                # 编译、自动生成 AppIcon.icns、签名与打包 DMG 脚本
-├── .github/workflows/macos-build.yml       # macOS 编译与签名校验 CI
-├── docs/logo.png                           # 应用图标原图
+├── Info.plist                              # Bundle metadata & audio/speech usage descriptions
+├── build.sh                                # Compile, generate AppIcon.icns, sign, DMG & install
+├── .github/workflows/macos-build.yml       # macOS native build & codesign verification CI
+├── docs/logo.png                           # App icon source artwork
 └── Sources/
-    ├── main.swift                          # 程序入口
-    ├── AppDelegate.swift                   # 菜单栏常驻与窗口管理
+    ├── main.swift                          # Application entry point
+    ├── AppDelegate.swift                   # Menu bar status item & window lifecycle
     ├── Models/
-    │   ├── AppConfig.swift                 # 配置定义、ASR 引擎枚举与常用模型预设
-    │   └── InterviewModels.swift           # 对话记录、问答轮次与检索步骤模型
+    │   ├── AppConfig.swift                 # Config schema, ASR providers & LLM presets
+    │   └── InterviewModels.swift           # Utterances, multi-turn history & trace models
     ├── Services/
-    │   ├── DualAudioCaptureEngine.swift    # CoreAudio Process Tap 系统内录 + AVAudioEngine 麦克风
-    │   ├── StreamingASREngine.swift        # Apple / 火山 SAUC v3 / 百炼 Fun-ASR / OpenAI Realtime 长连接实现
-    │   ├── LLMClient.swift                 # OpenAI 兼容 SSE 流式请求、识图与测速
-    │   ├── ContextAndCodeSearch.swift      # PDFKit 文档提取与代码库全文内容检索
-    │   ├── InterviewController.swift       # 主状态管理、并行回答调度、多轮记忆与复盘导出
-    │   ├── KeychainStore.swift             # macOS 钥匙串密钥读写
-    │   ├── ConfigManager.swift             # 本地非敏感配置持久化
-    │   └── GlobalHotkeyManager.swift       # Carbon 全局快捷键监听
+    │   ├── DualAudioCaptureEngine.swift    # CoreAudio Process Tap + AVAudioEngine dual-track capture
+    │   ├── StreamingASREngine.swift        # Apple / Volcengine SAUC v3 / Aliyun Fun-ASR / OpenAI Realtime
+    │   ├── LLMClient.swift                 # OpenAI-compatible SSE streaming, vision & latency test
+    │   ├── ContextAndCodeSearch.swift      # PDFKit multi-doc loader & full-text codebase search
+    │   ├── InterviewController.swift       # State machine, parallel inference, memory & Markdown export
+    │   ├── KeychainStore.swift             # macOS Keychain encrypted credential storage
+    │   ├── ConfigManager.swift             # Non-secret local preference persistence
+    │   └── GlobalHotkeyManager.swift       # Carbon global hotkey dispatcher
     └── UI/
-        ├── FloatingPanelController.swift   # 防共享无焦点 NSPanel 悬浮窗控制
-        ├── HUDMainView.swift               # 紧凑提词条与完整工作台双形态主界面
-        ├── MarkdownView.swift              # Markdown 排版与带复制按钮的代码块视图
-        ├── SettingsView.swift              # 分组设置面板与权限/延迟检测
-        └── Theme.swift                     # 毛玻璃主题样式、音量电平条与状态标签
+        ├── FloatingPanelController.swift   # Stealth non-activating NSPanel window controller
+        ├── HUDMainView.swift               # Compact teleprompter HUD & split-pane workspace
+        ├── MarkdownView.swift              # Native Markdown renderer & copyable code blocks
+        ├── SettingsView.swift              # Grouped macOS settings & permission/latency diagnostics
+        └── Theme.swift                     # Frosted glass visuals, dual level meters & status chips
 ```
 
 ---
 
-## 🔒 安全与隐私
+## 🔒 Security & Privacy
 
-- **密钥存储**：所有 API Key 均通过 `Security.framework` 写入 **macOS 系统钥匙串（Keychain）**，不以明文存入本地 JSON 或代码仓库。
-- **权限边界**：系统内录仅走纯音频的 CoreAudio Process Tap，不申请录屏权限；快捷键使用 Carbon API，不申请键盘监听/辅助功能权限；仅在主动按下 `⌥⇧S` 时调用系统 `screencapture -i` 截图。
-- **代码只读**：本地代码库检索只读取常见源码文本用于拼装回答上下文，不执行命令、不修改任何文件。
-- **使用说明**：本项目面向个人模拟面试练习、口述辅助与面试复盘，请在实际使用时遵守对应平台与企业的面试规范。
+- **Keychain Storage**: All API keys are stored via `Security.framework` in **macOS Keychain** (`kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly`), never in plaintext JSON or source files.
+- **Least Privilege**: System audio capture uses audio-only CoreAudio Process Tap (no screen-recording prompt); global hotkeys use Carbon API (no Accessibility/keylogger permission); `screencapture -i` runs only when you press `⌥⇧S`.
+- **Read-Only Codebase Search**: Repository search only reads permitted source files locally to assemble prompt context — it never executes shell commands or modifies files.
+- **Usage Notice**: Intended for mock interview practice, speaking assistance, and post-interview review. Always follow applicable platform and employer policies.
 
 ---
 
-## 📋 版本说明（v1 → v2）
+## 📋 Version Notes (v1 → v2)
 
-v2.0 是针对 macOS 平台的原生重写。相比早期在 Windows 上用 Electron + React 做的 v1 原型，主要改进如下：
+v2.0 is a native macOS rewrite replacing the early Windows Electron + React prototype:
 
-| 项目 | v1（早期 Windows Electron 版） | v2（当前 macOS 原生版） |
+| Area | v1 (Legacy Windows Electron) | v2 (Current Native macOS) |
 | :--- | :--- | :--- |
-| **运行体积与内存** | Electron + Chromium，安装包约 250 MB，常驻 300 MB+ | 纯 Swift 原生应用，`.dmg` 约 **2.3 MB**，常驻约 70 MB |
-| **收音方式** | 仅采麦克风，戴耳机听不到面试官声音 | 系统内录 + 麦克风双轨分离，免装虚拟声卡 |
-| **语音转写链路** | 每 1 秒硬切 WAV 上传轮询或短连接重连，容易断词 | 单会话常驻 WebSocket 100ms 持续推流，支持端侧离线识别 |
-| **窗口与交互** | 固定大窗口，点击抢焦点，无防共享隐藏 | 双形态自由切换，支持防共享隐身、无焦点点击与透明度调节 |
-| **检索与模型能力** | 快答非流式；单文件上下文；代码仅按文件名匹配；无记忆 | 快慢双流式并行；支持 PDF 多文档、代码全文检索、多轮记忆与截屏识题 |
-| **密钥管理** | 明文存入配置文件 | 统一存入 macOS Keychain |
+| **Size & Memory** | Electron + Chromium (`~250 MB` bundle, `300 MB+` RAM) | Pure Swift native (`~2.3 MB` `.dmg`, `~70 MB` RAM) |
+| **Audio Capture** | Mic-only (`ScriptProcessorNode`); blind to headphones | CoreAudio Process Tap + Mic dual-track separation |
+| **ASR Pipeline** | 1s WAV slicing + polling / per-second WebSocket reconnect | Persistent single-session WebSocket (100ms PCM) + on-device option |
+| **Window UX** | Fixed large window, steals focus, visible on screen share | Compact HUD + workspace modes, stealth `sharingType = .none`, non-activating |
+| **Retrieval & LLMs** | Non-streaming fast answer, single `.md`/`.txt`, filename-only search | Parallel SSE streaming, multi-PDF/MD, full-text code search, memory & vision |
+| **Credentials** | Plaintext JSON file | macOS Keychain |
 
-如需查看早期 v1 Electron 版本代码，可在 Git 历史提交中检出。
-
----
-
-## 🗺️ 后续计划
-
-- [ ] **按进程筛选系统音频**：支持在设置中只抓取指定会议软件（如腾讯会议、Zoom、飞书）的声音，过滤其他软件提示音
-- [ ] **本地开源大模型离线识别**：集成 WhisperKit / SenseVoice CoreML 量化模型，离线场景也能准确识别中英技术术语
-- [ ] **面试岗位 Prompt 模板**：内置后端、前端、客户端、算法、系统设计与行为面（STAR）等多套回答风格预设
-- [ ] **自动打包发版**：通过 GitHub Actions Tag 自动构建并发布 Universal Binary `.dmg` 安装包
+The legacy v1 Electron codebase remains accessible in Git commit history.
 
 ---
 
-## 📄 开源许可
+## 🗺️ Roadmap
 
-本项目采用 [MIT License](LICENSE) 开源。
+- [ ] **Per-App Audio Whitelist**: Select specific meeting apps (Zoom, Tencent Meeting, Feishu) to isolate interviewer audio from system notifications
+- [ ] **Local Open-Source ASR Models**: Bundle WhisperKit / SenseVoice CoreML quantized models for high-accuracy offline CN/EN technical transcription
+- [ ] **Role-Specific Prompt Presets**: Built-in templates for Backend, Frontend, Mobile, Algorithms, System Design, and Behavioral (STAR) interviews
+- [ ] **Automated Universal Releases**: Tag-triggered GitHub Actions workflow building signed Universal Binary `.dmg` packages
+
+---
+
+## 📄 License
+
+Released under the [MIT License](LICENSE).
